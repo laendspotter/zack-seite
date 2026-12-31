@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>zack. dein windows, nur schöner.</title>
+<meta name="description" content="mac-look und dynamic island für windows.">
+<meta name="theme-color" content="#05060f">
+<link rel="icon" href="assets/i1.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wipe" aria-hidden="true"><b>zack</b></div>
+<canvas id="wall" aria-hidden="true"></canvas>
+
+<header>
+  <a href="#top" class="logo">zack</a>
+  <nav><a href="#desk">ausprobieren</a><a href="#features">features</a><a href="#ai">ai</a><a href="#holen" class="pill">holen</a></nav>
+</header>
+
+<div id="island" role="button" tabindex="0" aria-label="dynamic island, klicken zum wechseln"><div id="isl"></div></div>
+
+<main id="top">
+<section class="hero">
+  <h1><span>dein windows.</span><span class="grad">nur auf zack.</span></h1>
+  <p>mac-look, dock und dynamic island für windows 10 und 11.</p>
+  <div class="cta">
+    <a class="btn primary dl" href="#holen">joshos installer laden</a>
+    <a class="btn glass" href="#desk">erst ausprobieren</a>
+  </div>
+</section>
+
+<section id="desk" class="wide">
+  <h2 class="rv">fass es an.</h2>
+  <p class="sub rv">widgets ziehen und werfen, übers dock fahren, oben auf die insel klicken.</p>
+  <div id="stage" class="rv">
+    <div class="menubar"><b>zack</b><span>datei</span><span>fenster</span><button id="ccbtn" aria-label="kontrollzentrum">⚙︎</button><time id="mtime"></time></div>
+    <div class="win drag" id="wclock" style="left:3%;top:13%"><svg id="clock" viewBox="-50 -50 100 100"></svg></div>
+    <img class="win drag" id="wcal" src="assets/kalender.webp" alt="kalender widget" style="left:3%;top:47%">
+    <img class="win drag" id="wlyr" src="assets/lyrics.webp" alt="musik mit live-lyrics" style="left:33%;top:14%">
+    <img class="pop" id="cc" src="assets/control.webp" alt="kontrollzentrum">
+    <button id="spot" class="glass">⌕ suche <kbd>alt + leertaste</kbd></button>
+    <div id="dock"></div>
+  </div>
+</section>
+
+<section id="features">
+  <h2 class="rv">alles drin.</h2>
+  <div class="bento">
+    <figure class="c6 rv"><img src="assets/09-desktop.webp" loading="lazy" alt="kompletter zack desktop"><figcaption><b>der ganze look</b>menüleiste, dock, launchpad, hot corner, themes, liquid glass.</figcaption></figure>
+    <figure class="c3 rv"><img src="assets/03-control-centre.webp" loading="lazy" alt="kontrollzentrum"><figcaption><b>kontrollzentrum</b>wlan, bluetooth, ton, fokus. ein klick.</figcaption></figure>
+    <figure class="c3 rv"><img src="assets/04-live-lyrics.webp" loading="lazy" alt="live lyrics"><figcaption><b>lyrics in der insel</b>mit apple music und spotify.</figcaption></figure>
+    <figure class="c6 rv"><img src="assets/07-dock.webp" loading="lazy" alt="dock"><figcaption><b>dock mit vergrößerung</b>inklusive downloads-fächer.</figcaption></figure>
+    <figure class="c3 rv"><img src="assets/06-widgets.webp" loading="lazy" alt="widgets"><figcaption><b>widgets</b>uhr, kalender, musik, ringe, speicher, notiz.</figcaption></figure>
+    <figure class="c3 rv"><img class="fit" src="assets/08-calls.webp" loading="lazy" alt="anruf in der insel"><figcaption><b>anrufe</b>läuft oben mit, mute direkt daneben.</figcaption></figure>
+  </div>
+  <div class="chips rv">
+    <span>suche mit rechnen &amp; einheiten</span><span>zwischenablage-verlauf</span><span>quick look auf leertaste</span><span>mission control</span><span>schnelle notizen &amp; erinnerungen</span><span>fenster parken</span><span>text aus screenshots kopieren</span><span>fokus-modus</span><span>wrapped</span><span>umzug: c: freiräumen</span><span>deutsch &amp; englisch</span><span>ladescreen-themes</span>
+  </div>
+</section>
+
+<section id="ai">
+  <h2 class="rv">deine ai hat ne eigene insel.</h2>
+  <p class="sub rv">claude oder codex arbeiten, du zockst. oben siehst du den stand und antwortest per klick.</p>
+  <figure class="rv tilt"><img src="assets/05-claude.webp" loading="lazy" alt="claude status in der insel"></figure>
+</section>
+
+<section id="holen">
+  <div class="card rv">
+    <img src="assets/i7.webp" alt="" class="big">
+    <h2>hol dir zack.</h2>
+    <p>lad den joshos installer, start ihn und klick bei zack auf installieren.</p>
+    <a class="btn primary dl" href="https://github.com/laendspotter/joshos-downloads/releases/download/joshos-v1.0.2/joshos.exe">joshos.exe laden</a>
+    <p class="meta"><span id="vl">joshos 1.0.2</span> · <span id="vz">zack 1.0.8</span></p>
+    <p class="warn">dev build, noch wackelig. die exe ist nicht signiert, windows warnt deshalb beim start. mit mac-skin wird die windows-taste neu belegt. getestet nur auf windows 11.</p>
+    <p class="links"><a href="https://github.com/laendspotter/joshos-downloads/releases">alle releases</a><a href="https://github.com/laendspotter/zack">quellcode auf github</a></p>
+    <details><summary>sha-256 vom installer</summary><code id="sha">f8f8eeaf6baa890b9715cce45ac4a8fe533b45ea5c1732bbfb565f715dacb448</code></details>
+  </div>
+  <div class="more rv">
+    <h3>da geht noch mehr.</h3>
+    <p>joshos hält sich selbst aktuell. und wenn du willst, lädst du darüber auch andere programme, ganz nach bedarf.</p>
+    <ul id="mods">
+      <li><b>thermik</b>thermik-sim für msfs: aufwinde zum kreisen mit radar</li>
+      <li><b>knotenwerk</b>pixel-puzzle: straßen stapeln, bis der verkehr fließt</li>
+      <li><b>umzug</b>programme von c: auf eine andere platte schieben</li>
+      <li><b>WT9 Dynamic D-MHIJ</b>WT9 Dynamic D-MHIJ für Microsoft Flight Simulator</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer>zack ist ein eigenes projekt von laendspotter. nicht von apple oder microsoft.</footer>
+
+<div id="search" hidden><div class="box"><input id="q" autocomplete="off" placeholder="suchen oder rechnen: 20% von 80, wurzel 144, 2^10" aria-label="suche"><ul id="res"></ul></div></div>
+<script src="app.js"></script>
+</body>
+</html>
