@@ -1,2 +1,3 @@
-# zack-seite
-startseite für zack
+# zack
+
+startseite für zack: mac-look und dynamic island für windows.
