@@ -106,13 +106,13 @@ clock.innerHTML='<circle r="49" fill="#f7f7fa"/>'+Array.from({length:12},(_,i)=>
  '<line id="hh" y2="-22" stroke="#222" stroke-width="4" stroke-linecap="round"/><line id="mm" y2="-34" stroke="#222" stroke-width="3" stroke-linecap="round"/><line id="ss" y1="7" y2="-38" stroke="#f90" stroke-width="1.2"/><circle r="3" fill="#f90"/>';
 function tick(){const d=new Date(),s=d.getSeconds(),m=d.getMinutes()+s/60,h=d.getHours()%12+m/60;
   $('#hh').setAttribute('transform',`rotate(${h*30})`);$('#mm').setAttribute('transform',`rotate(${m*6})`);$('#ss').setAttribute('transform',`rotate(${s*6})`);
-  $('#mtime').textContent=d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}
+  $('#mtime').textContent=d.toLocaleTimeString(lang==='en'?'en-GB':'de-DE',{hour:'2-digit',minute:'2-digit'})}
 tick();setInterval(tick,1000);
 const cc=$('#cc');$('#ccbtn').onclick=()=>cc.classList.toggle('off');cc.classList.add('off');
 
 /* suche mit rechner, ohne eval */
 function calc(s){
-  s=s.toLowerCase().replace(/,/g,'.').replace(/\s/g,'').replace(/(\d+(\.\d+)?)%von/g,'$1/100*').replace(/wurzel(\d+(\.\d+)?)/g,'$1^0.5');
+  s=s.toLowerCase().replace(/,/g,'.').replace(/\s/g,'').replace(/(\d+(\.\d+)?)%(von|of)/g,'$1/100*').replace(/(?:wurzel|sqrt)(\d+(\.\d+)?)/g,'$1^0.5');
   if(!/^[\d.+\-*\/^()]+$/.test(s)||!/[+\-*\/^]/.test(s))return null;
   let i=0;
   const num=()=>{if(s[i]==='-'){i++;return-num()}if(s[i]==='('){i++;const v=add();i++;return v}const m=/^\d+(\.\d+)?/.exec(s.slice(i));if(!m)return NaN;i+=m[0].length;return+m[0]};
@@ -125,8 +125,8 @@ const sb=$('#search'),q=$('#q'),res=$('#res');
 const items=[['ausprobieren','#desk'],['features','#features'],['ai insel','#ai'],['joshos installer holen','#holen']];
 function render(){
   res.innerHTML='';const r=calc(q.value);
-  const list=r!==null?[[`= ${r.toLocaleString('de-DE')}`,null]]:items.filter(i=>i[0].includes(q.value.toLowerCase()));
-  list.forEach(([t,h])=>{const li=document.createElement('li');li.textContent=t;li.onclick=()=>{if(h){sb.hidden=true;$(h).scrollIntoView()}};res.append(li)});
+  const list=r!==null?[[`= ${r.toLocaleString(lang==='en'?'en-GB':'de-DE')}`,null]]:items.filter(i=>tr(i[0]).includes(q.value.toLowerCase()));
+  list.forEach(([t,h])=>{const li=document.createElement('li');li.textContent=tr(t);li.onclick=()=>{if(h){sb.hidden=true;$(h).scrollIntoView()}};res.append(li)});
 }
 function openSearch(){sb.hidden=false;q.value='';render();q.focus()}
 q.oninput=render;$('#spot').onclick=openSearch;
@@ -155,6 +155,10 @@ fetch('https://raw.githubusercontent.com/laendspotter/joshos-downloads/main/cata
   const rest=c.modules.filter(m=>m.id!=='zack');
   if(rest.length)$('#mods').replaceChildren(...rest.map(m=>{const li=document.createElement('li'),b=document.createElement('b');
     b.textContent=m.name+(m.status==='dev'?' (dev)':'');li.append(b,m.desc);return li}));
+  translate($('#mods'));
 }).catch(()=>{});
 /* hero-button springt nicht nur runter, sondern lädt direkt */
 $('.hero .dl').href=$('#holen .dl').href;
+
+$('#lang').onclick=()=>{setLang(lang==='en'?'de':'en');tick();if(!sb.hidden)render()};
+setLang(lang);
