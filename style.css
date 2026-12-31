@@ -103,3 +103,7 @@ footer{text-align:center;padding:30px 20px 60px;font-size:.8rem;opacity:.5}
 #mods b{display:block;font-size:1.05rem}
 #lang{background:none;border:0;color:inherit;font:inherit;font-weight:600;padding:6px 12px;border-radius:99px;cursor:pointer}
 #lang:hover{background:#fff1}
+
+.lw{display:flex;justify-content:center;align-items:center;gap:8px;min-height:44px;margin-top:14px;color:inherit;text-decoration:none;font-size:.95rem}
+.lw .mark{width:24px;height:24px}
+.lw .word{height:15px}
